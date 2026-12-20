@@ -1,0 +1,741 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>2027 Bingo board</title>
+<meta name="claude:search" content="A free bingo vision board site for 2027. A landing page explains the idea, then a 5x5 card with one big goal in the middle and 24 small goals around it. Add pixel stickers, stamp goals as done, read encouraging messages, and set a December 2027 reminder with a note to future you. Cream polka dots, pink and powder blue, burgundy, olive, in a playful creative-studio style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-width bands (olive bar, nav, polka-dot hero, pink ticker, burgundy idea band, pink-dot board band, striped note band, burgundy footer), each with a centered inner column. Palettes swap through the tokens. */
+:root {
+  --bg: #fdf6ea; --card: #fffdf6; --wine: #3f1d26; --muted: #7a5560; --accent: #b3122f; --olive: #8a8a2b;
+  --c1: #f4c6d9; --c2: #bcd3e2; --c3: #e6cdea; --c4: #f8eab0;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --script: "Pinyon Script", "Snell Roundhand", cursive;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--wine); font: 400 16px/1.55 var(--sans); }
+.in { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.02; text-wrap: balance; }
+.scr { font-family: var(--script); font-weight: 400; }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* pixel stickers */
+.px { display: inline-block; width: 40px; line-height: 0; }
+.px svg { width: 100%; height: auto; display: block; filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(1px 3px 2px rgba(63, 29, 38, .3)); }
+
+.topbar { background: var(--olive); color: #fffdf0; text-align: center; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding: calc(env(safe-area-inset-top, 0px) + 9px) 12px 9px; }
+.nav { border-bottom: 1.5px dotted var(--wine); background: var(--card); }
+.navin { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px; flex-wrap: wrap; }
+.mark { text-decoration: none; display: flex; align-items: baseline; gap: 6px; }
+.mark .m1 { font: 400 34px/1 var(--script); } .mark .m2 { font: italic 400 22px/1 var(--serif); }
+.links { display: flex; gap: 18px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.links a { text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid transparent; }
+.links a:hover, .links a:focus-visible { border-bottom-color: var(--wine); outline: none; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--bg) radial-gradient(var(--wine) 3.5px, transparent 4px) 0 0 / 56px 56px; padding-block: 72px 80px; text-align: center; }
+.hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.eyebrow { margin: 0; background: var(--bg); padding: 4px 10px; color: var(--muted); }
+.hero h1 { font-size: clamp(40px, 9.5vw, 78px); max-width: 15em; background: radial-gradient(ellipse at center, var(--bg) 62%, transparent 74%); padding: 10px 18px; }
+.hero h1 .scr { font-size: 1.18em; line-height: .8; }
+.sub { margin: 0; max-width: 34em; font-size: 17px; background: var(--bg); padding: 2px 8px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.tag { font: 500 12px/1 var(--mono); padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--wine); letter-spacing: .04em; }
+.tag:nth-child(1) { background: var(--c2); } .tag:nth-child(2) { background: var(--c1); } .tag:nth-child(3) { background: var(--c4); }
+.cta { display: inline-block; text-decoration: none; font: 500 14px/1 var(--sans); padding: 14px 24px; border-radius: 999px; background: var(--c4); border: 2px dashed var(--wine); }
+.cta:hover, .cta:focus-visible { background: var(--wine); color: var(--c4); outline: none; border-style: solid; }
+.hero .px { position: absolute; z-index: 0; }
+.d1 { width: 74px; top: 22px; left: 6%; transform: rotate(-12deg); }
+.d2 { width: 52px; top: 30px; right: 9%; transform: rotate(8deg); }
+.d3 { width: 86px; bottom: 26px; left: 9%; transform: rotate(10deg); }
+.d4 { width: 64px; bottom: 30px; right: 8%; transform: rotate(-9deg); }
+.d5 { width: 96px; top: 46%; left: 1.5%; transform: rotate(-6deg); }
+.d6 { width: 80px; top: 42%; right: 2%; transform: rotate(7deg); }
+@media (max-width: 720px) { .d5, .d6 { display: none; } .d1 { width: 56px; } .d3 { width: 62px; } .d4 { width: 50px; } .d2 { width: 40px; } }
+
+/* ticker */
+.marquee { overflow: hidden; background: var(--c1); border-block: 2px solid var(--wine); white-space: nowrap; }
+.marquee.blue { background: var(--c2); }
+.track { display: flex; width: max-content; animation: mq 36s linear infinite; }
+.grp { display: flex; align-items: center; gap: 22px; padding: 11px 11px; font: 700 clamp(18px, 4.6vw, 26px)/1 var(--sans); text-transform: uppercase; letter-spacing: .02em; }
+.grp i { font-style: normal; font-size: .7em; }
+@keyframes mq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+/* idea */
+.idea { background: var(--wine); color: var(--bg); padding-block: 64px 72px; }
+.idea h2 { font-size: clamp(40px, 8vw, 64px); }
+.idea h2 .scr { font-size: 1.25em; line-height: .8; color: var(--c1); }
+.idea .lead { max-width: 40em; font-size: 18px; margin: 18px 0 8px; color: var(--c4); }
+.idea .lead b { color: var(--bg); font-weight: 600; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-top: 40px; }
+.step { position: relative; padding: 34px 20px 22px; color: var(--wine); border: 2px solid var(--wine); border-radius: 6px; box-shadow: 5px 5px 0 rgba(0, 0, 0, .35); }
+.step:nth-child(1) { background: var(--c1); transform: rotate(-1.4deg); }
+.step:nth-child(2) { background: var(--c2); transform: rotate(1deg); }
+.step:nth-child(3) { background: var(--c3); transform: rotate(-.8deg); }
+.step::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-2deg); background: rgba(235, 223, 196, .88); border: 1px solid rgba(63, 29, 38, .18); }
+.step .mono { color: var(--muted); }
+.step h3 { font-size: 30px; margin: 6px 0 8px; font-style: italic; }
+.step p { margin: 0; font-size: 15px; }
+.promise { margin: 30px 0 0; color: var(--c4); font: 500 12px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+
+/* board band */
+.make { background: var(--c1) radial-gradient(#fff 5px, transparent 5.5px) 0 0 / 36px 36px; padding-block: 56px 64px; }
+.make .head { text-align: center; margin-bottom: 26px; }
+.make h2 { font-size: clamp(40px, 8vw, 64px); }
+.make h2 .scr { font-size: 1.25em; line-height: .8; }
+.panel { position: relative; max-width: 680px; margin: 0 auto; background: var(--card); border: 2.5px solid var(--wine); border-radius: 16px; box-shadow: 7px 7px 0 var(--wine); padding: 26px 16px 22px; display: flex; flex-direction: column; gap: 18px; }
+.panel::before { content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px; transform: translateX(-50%) rotate(-1.5deg); background: rgba(235, 223, 196, .92); border: 1px solid rgba(63, 29, 38, .2); }
+.fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field label { font: 500 10.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.field input[type=text] { font: 700 22px/1.2 var(--hand); color: var(--wine); background: transparent; border: 0; border-bottom: 2px solid var(--wine); padding: 2px 0; width: 100%; min-width: 0; border-radius: 0; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .55; }
+:is(.field input, .field textarea, .b, .chip, .tray button, .pal, .cta):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.toolrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pals { display: flex; align-items: center; gap: 8px; }
+.pals .mono { color: var(--muted); font-size: 10px; margin-right: 2px; }
+.pal { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--wine); cursor: pointer; padding: 0; }
+.pal[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--wine); }
+.notice { margin: 0; padding: 8px 12px; font-size: 13px; background: var(--c4); border: 1.5px dashed var(--wine); border-radius: 8px; }
+.pep { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--c2); border: 2px solid var(--wine); border-radius: 999px 999px 999px 4px; font: italic 400 20px/1.2 var(--serif); }
+.pep .px { width: 24px; flex: none; }
+.pep .px svg { filter: none; }
+.tray { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tray .mono { color: var(--muted); font-size: 10px; margin-right: 4px; }
+.tray button { width: 40px; height: 40px; padding: 5px; background: var(--bg); border: 2px solid var(--wine); border-radius: 10px; cursor: pointer; display: grid; place-items: center; color: var(--wine); font: 500 9px/1 var(--mono); }
+.tray button .px { width: 100%; }
+.tray button .px svg { filter: none; }
+.tray button[aria-pressed="true"] { background: var(--c4); box-shadow: 0 0 0 3px var(--accent); }
+
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: var(--wine); padding: 2px; border-radius: 12px; overflow: hidden; }
+.board.placing .txt { pointer-events: none; }
+.board.placing .cell { cursor: copy; }
+.cell { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; }
+.c0 { background: var(--c1); } .c1 { background: var(--c2); } .c2 { background: var(--card); } .c3 { background: var(--c3); } .c4 { background: var(--c4); }
+.cell.inline { box-shadow: inset 0 0 0 3.5px var(--accent); }
+.txt { position: relative; z-index: 1; width: 100%; max-height: 100%; padding: 4px 4px 18px; text-align: center; font: 700 clamp(15px, 4.4vw, 21px)/1.02 var(--hand); color: var(--wine); overflow: hidden; overflow-wrap: anywhere; outline: none; cursor: text; -webkit-user-select: text; user-select: text; }
+.txt:empty::before { content: attr(data-ph); opacity: .3; }
+.txt:focus-visible { box-shadow: inset 0 0 0 3px var(--wine); }
+.cell.done .txt { text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; opacity: .85; }
+.cell.done::after { content: "done"; position: absolute; z-index: 2; left: 3px; bottom: 4px; transform: rotate(-8deg); font: 500 clamp(7px, 2.1vw, 10px)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 2px 5px; background: var(--card); }
+.chk { position: absolute; z-index: 3; right: 3px; bottom: 3px; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--wine); background: var(--card); color: transparent; cursor: pointer; display: grid; place-items: center; }
+.chk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.cell.done .chk { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.chk:focus-visible { outline: 3px solid var(--wine); outline-offset: 1px; }
+.stk-on { position: absolute; z-index: 3; top: 2px; left: 3px; width: clamp(17px, 5.2vw, 27px); pointer-events: none; line-height: 0; }
+.stk-on svg { width: 100%; height: auto; display: block; filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(1px 2px 1px rgba(63, 29, 38, .3)); }
+.cell.big { background: var(--wine); }
+.cell.big .txt { color: var(--card); font-size: clamp(16px, 4.8vw, 25px); padding-top: 14px; }
+.cell.big .txt:empty::before { opacity: .55; }
+.cell.big .txt:focus-visible { box-shadow: inset 0 0 0 3px var(--c1); }
+.cell.big.done .txt { text-decoration-color: var(--c1); }
+.cell.big.done::after { color: var(--c1); border-color: var(--c1); background: var(--wine); }
+.cell.big .chk { background: var(--wine); border-color: var(--c1); }
+.cell.big.done .chk { background: var(--c1); color: var(--wine); }
+.biglab { position: absolute; z-index: 2; top: 5px; left: 0; right: 0; text-align: center; font: 500 clamp(7px, 2vw, 9.5px)/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--c1); pointer-events: none; }
+
+.status { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.count { font: 500 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.count b { color: var(--wine); }
+.bingo-flag { font: 400 30px/1 var(--script); color: var(--card); background: var(--accent); border: 2px solid var(--wine); border-radius: 999px; padding: 6px 18px 8px; transform: rotate(-3deg); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.b { display: inline-block; font: 600 14px/1 var(--sans); padding: 12px 17px; border-radius: 999px; cursor: pointer; text-decoration: none; border: 2px solid var(--wine); background: var(--wine); color: var(--bg); }
+.b.alt { background: var(--card); color: var(--wine); }
+.b:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.msg { min-height: 1.4em; margin: 0; font-size: 13px; font-weight: 500; }
+.ideas-t { font-size: 26px; font-style: italic; margin-bottom: 4px; }
+.panel p.hint { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { font: 700 18px/1 var(--hand); color: var(--wine); border: 2px solid var(--wine); border-radius: 999px; padding: 6px 13px; cursor: pointer; background: var(--c1); }
+.chip:nth-child(4n+2) { background: var(--c2); } .chip:nth-child(4n+3) { background: var(--c3); } .chip:nth-child(4n+4) { background: var(--c4); }
+.chip.used { opacity: .4; text-decoration: line-through; cursor: default; }
+
+/* note to future me */
+.future { background: var(--c2) repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 22px, transparent 22px 44px); padding-block: 64px 64px; }
+.letter { position: relative; max-width: 680px; margin: 0 auto; background: var(--card); border: 2.5px solid var(--wine); border-radius: 6px; box-shadow: 7px 7px 0 var(--wine); padding: 30px 18px 22px; display: flex; flex-direction: column; gap: 16px; transform: rotate(-.6deg); }
+.letter::before { content: ""; position: absolute; top: -13px; right: 40px; width: 96px; height: 26px; transform: rotate(3deg); background: rgba(235, 223, 196, .92); border: 1px solid rgba(63, 29, 38, .2); }
+.letter h2 { font-size: clamp(36px, 7vw, 52px); }
+.letter h2 .scr { font-size: 1.25em; line-height: .8; }
+.letter p { margin: 0; color: var(--muted); max-width: 54ch; }
+.letter textarea { font: 700 22px/1.45 var(--hand); color: var(--wine); width: 100%; min-height: 150px; resize: vertical; border: 0; border-radius: 4px; padding: 6px 10px; background: var(--card) repeating-linear-gradient(transparent 0 31px, rgba(63, 29, 38, .22) 31px 32px); }
+.letter .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+.letter input[type=date] { font: 500 15px var(--sans); color: var(--wine); background: var(--card); border: 2px solid var(--wine); border-radius: 10px; padding: 9px 11px; }
+.fine { font-size: 13px; color: var(--muted); }
+#fallback { width: 100%; height: 150px; font: 13px/1.4 var(--sans); color: var(--wine); background: var(--bg); border: 2px solid var(--wine); border-radius: 8px; padding: 8px; }
+
+/* closing + footer */
+.closing { background: var(--wine); color: var(--bg); text-align: center; padding-block: 64px 56px; }
+.closing .big { font: 400 clamp(54px, 15vw, 120px)/.95 var(--script); color: var(--c1); }
+.closing p { margin: 12px auto 0; max-width: 32em; font: italic 400 clamp(20px, 4.4vw, 28px)/1.25 var(--serif); }
+.closing .sig { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c4); margin-top: 22px; }
+.closing .px { margin: 0 4px; width: 34px; }
+.foot { background: var(--wine); color: var(--bg); border-top: 1.5px dotted rgba(253, 246, 234, .4); padding-block: 22px 28px; text-align: center; font: 500 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.foot a { text-decoration: none; margin: 0 8px; }
+
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } .panel { padding-inline: 12px; } .links { gap: 12px; font-size: 11px; } .chk { width: 20px; height: 20px; } }
+</style>
+
+<div class="topbar">free to use ✦ made for friends who plan big</div>
+<nav class="nav"><div class="in navin">
+  <a class="mark" href="#top"><span class="m1">bingo</span><span class="m2">2027</span></a>
+  <div class="links"><a href="#idea">the idea</a><a href="#make">my board</a><a href="#future">note to me</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <span class="px d1" data-s="cherry"></span><span class="px d2" data-s="sparkle"></span>
+  <span class="px d3" data-s="butterfly"></span><span class="px d4" data-s="heart"></span>
+  <span class="px d5" data-s="cloud"></span><span class="px d6" data-s="bow"></span>
+  <div class="in hero-in">
+    <p class="eyebrow mono">bingo vision board · 2027</p>
+    <h1>For dreamers who want <span class="scr">clarity</span> and a year that <span class="scr">delivers</span></h1>
+    <p class="sub">One big goal in the middle. Twenty-four small wins around it. Stick it, star it, stamp it done.</p>
+    <div class="tags"><span class="tag">creative-led</span><span class="tag">free forever</span><span class="tag">no sign-up</span></div>
+    <a class="cta" href="#make">Start my board</a>
+  </div>
+</header>
+
+<div class="marquee" data-words="Bingo 2027|One big goal|24 small wins|Stamp it done|You've got this|Small steps count"><div class="track"></div></div>
+
+<section class="idea" id="idea"><div class="in">
+  <h2>What's the <span class="scr">idea?</span></h2>
+  <p class="lead">Most resolution lists fade by February because they are long and vague. A bingo card works differently: <b>one big goal in the middle</b>, <b>24 small, doable ones around it</b>, and a stamp for every win you collect along the way.</p>
+  <div class="steps">
+    <div class="step"><span class="mono">step one</span><h3>Pick the big one</h3><p>The middle square is the thing that would make 2027 a win. Write it first, even if it feels a little scary.</p></div>
+    <div class="step"><span class="mono">step two</span><h3>Fill the 24 around it</h3><p>Small, specific, doable: a trip, a habit, a skill, a day out. Stuck? Tap an idea and it drops into the next empty square. Decorate with stickers.</p></div>
+    <div class="step"><span class="mono">step three</span><h3>Stamp it. Look back.</h3><p>Tap the check when you finish one and it gets a DONE stamp. Five in a row is a bingo. In December 2027 a reminder brings back everything you wrote.</p></div>
+  </div>
+  <p class="promise">No account · No email address · Your board stays in your browser</p>
+</div></section>
+
+<section class="make" id="make"><div class="in">
+  <div class="head"><h2>My <span class="scr">bingo</span></h2></div>
+  <div class="panel">
+    <div class="toolrow">
+      <div class="pals" id="pals"><span class="mono">mood</span></div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" maxlength="30" placeholder="your name" autocomplete="off"></div>
+      <div class="field"><label for="f-why">My why</label><input id="f-why" type="text" maxlength="60" placeholder="why this year matters" autocomplete="off"></div>
+      <div class="field"><label for="f-prize">Prize for a bingo</label><input id="f-prize" type="text" maxlength="40" placeholder="a treat for me" autocomplete="off"></div>
+    </div>
+    <p class="notice" id="sample-note">The squares are filled with examples so you can see how it works. Tap any square to rewrite it, or clear the board to start fresh.</p>
+    <div class="pep" id="pep"><span class="px" data-s="sparkle"></span><span id="pep-text"></span></div>
+    <div class="tray" id="tray" role="group" aria-label="Stickers"><span class="mono">stickers</span></div>
+    <div class="board" id="board" role="group" aria-label="Bingo board"></div>
+    <div class="status">
+      <span class="count" id="count"></span>
+      <span class="bingo-flag" id="flag" hidden>Bingo!</span>
+    </div>
+    <div class="btns">
+      <button class="b" id="btn-pep" type="button">Pep talk</button>
+      <button class="b alt" id="btn-fill" type="button">Fill empty with ideas</button>
+      <button class="b alt" id="btn-clear" type="button">Clear board</button>
+    </div>
+    <p class="msg" id="msg-board" role="status" aria-live="polite"></p>
+    <div>
+      <h3 class="ideas-t">Need ideas?</h3>
+      <p class="hint">Tap one to drop it into the next empty small square.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="marquee blue" data-words="Dear future me|Be proud of this|Look how far you came|Reminder set|See you in December"><div class="track"></div></div>
+
+<section class="future" id="future"><div class="in">
+  <div class="letter">
+    <h2>A note to <span class="scr">future me</span></h2>
+    <p>Write to yourself a year from now. The reminder carries your note and all your squares, so you can see what you did and what you forgot.</p>
+    <div class="field"><label for="f-note">Dear me in December 2027,</label><textarea id="f-note" maxlength="280" placeholder="I hope you..."></textarea></div>
+    <div class="row">
+      <div class="field"><label for="f-date">Remind me on</label><input id="f-date" type="date" value="2027-12-20" min="2027-12-01" max="2027-12-31"></div>
+      <a class="b" id="btn-gcal" href="#" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+    </div>
+    <div class="btns">
+      <span class="btns" id="dl-btns" hidden>
+        <button class="b alt" id="btn-ics" type="button">Reminder file (.ics)</button>
+        <button class="b alt" id="btn-png" type="button">Save board as image</button>
+      </span>
+      <button class="b alt" id="btn-copy" type="button">Copy board as text</button>
+    </div>
+    <p class="msg" id="msg-cap" role="status" aria-live="polite"></p>
+    <textarea id="fallback" readonly hidden aria-label="Board as text"></textarea>
+    <p class="fine">Google Calendar can also email you the reminder: open the event there and add an email notification. Your board is kept in this browser on this device only, so save the image or copy the text for a backup.</p>
+  </div>
+</div></section>
+
+<section class="closing"><div class="in">
+  <div class="big">See you in December<span id="close-name"></span></div>
+  <p>Whatever ends up with a stamp on it, you already did the hardest part: you decided what you want. That counts.</p>
+  <div class="sig"><span class="px" data-s="cherry"></span> xoxo, you, from December 2026 <span class="px" data-s="heart"></span></div>
+</div></section>
+<footer class="foot"><div class="in">bingo 2027 ✦ free to use ✦ made for friends<br><a href="#top">back to top</a></div></footer>
+
+<script>
+(function () {
+  var KEY = "bingo-2027-v2", BIG = 12;
+  var PAL = {
+    bordeaux:  { name: "Bordeaux",  v: { "--bg": "#fdf6ea", "--card": "#fffdf6", "--wine": "#3f1d26", "--muted": "#7a5560", "--accent": "#b3122f", "--olive": "#8a8a2b", "--c1": "#f4c6d9", "--c2": "#bcd3e2", "--c3": "#e6cdea", "--c4": "#f8eab0" } },
+    lagoon:    { name: "Lagoon",    v: { "--bg": "#f2fbfb", "--card": "#fffefb", "--wine": "#5a3828", "--muted": "#8a6652", "--accent": "#d2603a", "--olive": "#3b9fa8", "--c1": "#6ccdd6", "--c2": "#bfeaee", "--c3": "#f6d9c4", "--c4": "#fff1b8" } },
+    pistachio: { name: "Pistachio", v: { "--bg": "#fbf8e8", "--card": "#fffefa", "--wine": "#38421a", "--muted": "#667042", "--accent": "#a3122c", "--olive": "#8a9a2b", "--c1": "#d7e39a", "--c2": "#f6d3e3", "--c3": "#cfe3f0", "--c4": "#fbe9a6" } }
+  };
+  var COL = { r: "#b3122f", R: "#4a1519", p: "#e58bb4", P: "#f8cfe0", g: "#7f8a2a", b: "#86b9d8", B: "#d2e8f5", y: "#f6d54f", w: "#fffdf7", k: "#3f1d26" };
+  var SPR = {
+    cherry: ["......gg....", ".....g..gg..", "....g....g..", "...g.....g..", "..rrr...rrr.", ".rrwrr.rrwrr", ".rrrrr.rrrrr", ".rrrrr.rrrrr", "..rrr...rrr."],
+    heart: [".rr...rr.", "rrrr.rrrr", "rwrrrrrrr", "rrrrrrrrr", ".rrrrrrr.", "..rrrrr..", "...rrr...", "....r...."],
+    star: ["....y....", "....y....", "...yyy...", "yyyyyyyyy", ".yyyyyyy.", "..yyyyy..", "..yyyyy..", ".yyy.yyy.", ".yy...yy."],
+    flower: ["...ppp...", ".ppppppp.", "pppyyyppp", "pppyyyppp", "pppyyyppp", ".ppppppp.", "...ppp..."],
+    bow: [".ppp...ppp.", "pPPPp.pPPPp", "pPPPpppPPPp", "pPPPp.pPPPp", ".ppp.p.ppp.", "....p.p....", "...p...p..."],
+    butterfly: ["pp.......pp", "pPPp.k.pPPp", "pPPPpkpPPPp", ".pPPpkpPPp.", "..ppPkPpp..", ".pPPpkpPPp.", "pPPp.k.pPPp", "..pp.k.pp.."],
+    cloud: ["....bbb.....", "..bbwwwbb...", ".bwwwwwwwbb.", "bwwwwwwwwwwb", "bwwwwwwwwwwb", ".bbbbbbbbbb."],
+    sparkle: ["...y...", "...y...", "..yyy..", "yyyyyyy", "..yyy..", "...y...", "...y..."]
+  };
+  var STK = ["cherry", "heart", "star", "flower", "bow", "butterfly", "cloud", "sparkle"];
+  function sprite(key) {
+    var g = SPR[key]; if (!g) return "";
+    var w = g[0].length, h = g.length, out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" shape-rendering="crispEdges" aria-hidden="true">';
+    for (var y = 0; y < h; y++) {
+      var x = 0;
+      while (x < w) {
+        var ch = g[y][x];
+        if (ch === ".") { x++; continue; }
+        var s = x; while (x < w && g[y][x] === ch) x++;
+        out += '<rect x="' + s + '" y="' + y + '" width="' + (x - s) + '" height="1" fill="' + COL[ch] + '"/>';
+      }
+    }
+    return out + "</svg>";
+  }
+  var IDEAS = [
+    "travel somewhere new", "start a new hobby", "read 12 books", "learn a new skill", "run a 5k",
+    "take a solo trip", "cook a new recipe monthly", "save a little each month", "go on a picnic", "write a letter to myself",
+    "phone-free evening", "try a new sport", "visit a museum", "make something from scratch", "volunteer for a cause",
+    "call an old friend", "learn 100 new words", "wake up early for a week", "plant something", "take a day trip",
+    "finish a project I started", "watch more sunsets", "ask for help", "go to a concert", "finish a course",
+    "build my own website", "sleep 8 hours for a week", "try a new food", "declutter my room", "celebrate a win"
+  ];
+  var PEP = [
+    "Small and specific beats big and vague.", "You do not have to do it all in January.", "One star at a time. That is how a year gets done.",
+    "Future you is already grateful.", "Messy progress still counts.", "Rest is allowed. Quitting is optional.",
+    "Tell one friend about your big goal. It gets real fast.", "Look at that card. You made a plan. That is the hard part.",
+    "Bad week? Stamp one tiny square and call it a win.", "Nobody ever regretted starting."
+  ];
+  var SAMPLE = {
+    12: "launch my own project",
+    0: ["travel somewhere new", true], 1: ["read 12 books", false], 2: ["run a 5k", false], 4: ["learn a new skill", true],
+    6: ["write a letter to myself", false], 8: ["go on a picnic", true], 10: ["take a day trip", false],
+    14: ["phone-free evening", false], 16: ["make something from scratch", true], 18: ["finish a course", false]
+  };
+  var SAMPLE_STK = { 0: "butterfly", 4: "star", 8: "cloud", 12: "cherry", 16: "flower" };
+  var LINES = [], i, j;
+  for (i = 0; i < 5; i++) {
+    var r = [], c = [];
+    for (j = 0; j < 5; j++) { r.push(i * 5 + j); c.push(j * 5 + i); }
+    LINES.push(r, c);
+  }
+  LINES.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var boardEl = $("board"), countEl = $("count"), flagEl = $("flag");
+  var cellEls = [], txtEls = [], stkEls = [], pepOverride = "";
+
+  function blank() { var a = []; for (var k = 0; k < 25; k++) a.push({ t: "", d: false, s: "" }); return a; }
+  function sampleState() {
+    var cells = blank();
+    Object.keys(SAMPLE).forEach(function (k) {
+      var v = SAMPLE[k];
+      cells[k] = typeof v === "string" ? { t: v, d: false, s: "" } : { t: v[0], d: v[1], s: "" };
+    });
+    Object.keys(SAMPLE_STK).forEach(function (k) { cells[k].s = SAMPLE_STK[k]; });
+    return { name: "", why: "", prize: "", note: "", date: "2027-12-20", palette: "bordeaux", cells: cells, sample: true };
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY); if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (s && Array.isArray(s.cells) && s.cells.length === 25) return s;
+    } catch (e) {}
+    return null;
+  }
+  var state = load() || sampleState();
+  var saveTimer = null;
+  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }, 250); }
+  function touch() {
+    if (state.sample) { state.sample = false; $("sample-note").hidden = true; }
+    save(); refreshGcal(); updateClosing();
+  }
+
+  /* stickers in decorations */
+  function paintSprites(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll("[data-s]"), function (el) { if (!el.firstChild) el.innerHTML = sprite(el.getAttribute("data-s")); });
+  }
+  /* tickers */
+  Array.prototype.forEach.call(document.querySelectorAll(".marquee"), function (m) {
+    var words = m.getAttribute("data-words").split("|"), html = "";
+    words.forEach(function (w) { html += "<span>" + w + "</span><i>✦</i>"; });
+    var g = '<div class="grp">' + html + "</div>";
+    m.firstElementChild.innerHTML = g + g.replace('class="grp"', 'class="grp" aria-hidden="true"');
+  });
+
+  /* palettes */
+  function applyPalette(id) {
+    var p = PAL[id] || PAL.bordeaux, root = document.documentElement;
+    Object.keys(p.v).forEach(function (k) { root.style.setProperty(k, p.v[k]); });
+    Array.prototype.forEach.call($("pals").querySelectorAll(".pal"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === id ? "true" : "false"); });
+  }
+  Object.keys(PAL).forEach(function (id) {
+    var p = PAL[id], b = document.createElement("button");
+    b.type = "button"; b.className = "pal"; b.setAttribute("data-id", id); b.setAttribute("aria-label", p.name + " colors"); b.title = p.name;
+    b.style.background = "conic-gradient(" + [p.v["--c1"], p.v["--c2"], p.v["--c3"], p.v["--c4"], p.v["--wine"], p.v["--c1"]].join(",") + ")";
+    b.addEventListener("click", function () { state.palette = id; applyPalette(id); touch(); });
+    $("pals").appendChild(b);
+  });
+
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  function tint(k) { return ((k % 5) + Math.floor(k / 5)) % 5; }
+  function maxLen(k) { return k === BIG ? 80 : 60; }
+
+  function build() {
+    for (var k = 0; k < 25; k++) {
+      var cell = document.createElement("div");
+      cell.className = "cell c" + tint(k) + (k === BIG ? " big" : "");
+      if (k === BIG) { var lab = document.createElement("div"); lab.className = "biglab"; lab.textContent = "big goal"; cell.appendChild(lab); }
+      var t = document.createElement("div");
+      t.className = "txt"; t.setAttribute("role", "textbox");
+      t.setAttribute("aria-label", k === BIG ? "Big goal, middle square" : "Square " + (k + 1));
+      t.setAttribute("data-ph", k === BIG ? "my big goal" : "+");
+      t.contentEditable = "plaintext-only";
+      if (t.contentEditable !== "plaintext-only") t.contentEditable = "true";
+      t.addEventListener("input", onInput.bind(null, k, t));
+      t.addEventListener("beforeinput", onBefore.bind(null, k));
+      t.addEventListener("paste", onPaste.bind(null, k));
+      cell.appendChild(t); txtEls[k] = t;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chk"; b.innerHTML = CHECK;
+      b.addEventListener("click", toggle.bind(null, k));
+      cell.appendChild(b);
+      var s = document.createElement("span"); s.className = "stk-on"; s.style.transform = "rotate(" + ((k % 5) - 2) * 5 + "deg)";
+      cell.appendChild(s); stkEls[k] = s;
+      boardEl.appendChild(cell); cellEls[k] = cell;
+    }
+  }
+  function onBefore(k, ev) {
+    if (ev.inputType && ev.inputType.indexOf("insert") === 0) {
+      if (ev.inputType === "insertParagraph" || ev.inputType === "insertLineBreak") { ev.preventDefault(); ev.target.blur(); return; }
+      if (ev.target.textContent.length + (ev.data ? ev.data.length : 0) > maxLen(k)) ev.preventDefault();
+    }
+  }
+  function onPaste(k, ev) {
+    ev.preventDefault();
+    var s = (ev.clipboardData || window.clipboardData).getData("text").replace(/\s+/g, " ").slice(0, maxLen(k));
+    document.execCommand("insertText", false, s);
+  }
+  function onInput(k, el) { state.cells[k].t = el.textContent.slice(0, maxLen(k)); pepOverride = ""; touch(); updateStatus(); }
+  function toggle(k) {
+    var c = state.cells[k];
+    c.d = !c.d;
+    if (c.d && !c.t.trim()) c.d = false;
+    pepOverride = ""; touch(); syncCell(k); updateStatus();
+  }
+  function syncCell(k) {
+    var el = txtEls[k], c = state.cells[k];
+    if (el.textContent !== c.t && document.activeElement !== el) el.textContent = c.t;
+    cellEls[k].classList.toggle("done", !!c.d);
+    var btn = cellEls[k].querySelector(".chk");
+    btn.setAttribute("aria-pressed", c.d ? "true" : "false");
+    btn.setAttribute("aria-label", (k === BIG ? "Big goal" : "Square " + (k + 1)) + (c.d ? ": mark as not done" : ": mark as done"));
+    var want = c.s || "";
+    if (stkEls[k].getAttribute("data-k") !== want) { stkEls[k].setAttribute("data-k", want); stkEls[k].innerHTML = want ? sprite(want) : ""; }
+  }
+  function completeLines() { return LINES.filter(function (ln) { return ln.every(function (x) { return state.cells[x].d; }); }); }
+  function counts() {
+    var written = 0, done = 0, k;
+    for (k = 0; k < 25; k++) { if (k !== BIG && state.cells[k].t.trim()) written++; if (state.cells[k].d) done++; }
+    return { written: written, done: done };
+  }
+  function pepMessage(n, lines) {
+    var big = state.cells[BIG].t.trim();
+    if (pepOverride) return pepOverride;
+    if (state.sample) return "These are examples. Make it yours, starting with the big goal in the middle.";
+    if (!big) return "Start in the middle. What is the one big thing that would make 2027 a win?";
+    if (n.written < 8) return "Good start. Small and specific beats big and vague.";
+    if (n.written < 24) return (24 - n.written) + " small squares to go. You are building something.";
+    if (n.done === 0) return "Card is full. Now the fun part: go earn your first stamp.";
+    if (n.done === 25) return "Full card. Who are you?! Legend behavior.";
+    if (lines.length > 0) return "BINGO! Go claim your prize" + (state.prize ? ": " + state.prize : "") + ".";
+    if (n.done < 4) return "First stamps are in. Every year starts with one.";
+    return n.done + " stamped. Keep the streak going.";
+  }
+  function updateStatus() {
+    var n = counts(), lines = completeLines(), inLine = {}, k;
+    lines.forEach(function (ln) { ln.forEach(function (x) { inLine[x] = true; }); });
+    for (k = 0; k < 25; k++) cellEls[k].classList.toggle("inline", !!inLine[k]);
+    countEl.innerHTML = "<b>" + n.done + "</b> of 25 stamped · <b>" + (n.written + (state.cells[BIG].t.trim() ? 1 : 0)) + "</b> written · <b>" + lines.length + "</b> bingo " + (lines.length === 1 ? "line" : "lines");
+    flagEl.hidden = lines.length === 0;
+    $("pep-text").textContent = pepMessage(n, lines);
+    var used = usedSet();
+    Array.prototype.forEach.call($("chips").children, function (chip) { chip.classList.toggle("used", !!used[chip.textContent.toLowerCase()]); });
+    refreshGcal();
+  }
+  function updateClosing() { $("close-name").textContent = state.name && state.name.trim() ? ", " + state.name.trim() : ""; }
+  function syncAll() {
+    for (var k = 0; k < 25; k++) syncCell(k);
+    $("f-name").value = state.name || ""; $("f-why").value = state.why || ""; $("f-prize").value = state.prize || "";
+    $("f-note").value = state.note || ""; $("f-date").value = state.date || "2027-12-20";
+    $("sample-note").hidden = !state.sample;
+    updateClosing(); updateStatus();
+  }
+  function shuffle(a) { a = a.slice(); for (var n = a.length - 1; n > 0; n--) { var m = Math.floor(Math.random() * (n + 1)), t = a[n]; a[n] = a[m]; a[m] = t; } return a; }
+  function usedSet() { var u = {}; state.cells.forEach(function (c) { if (c.t.trim()) u[c.t.trim().toLowerCase()] = true; }); return u; }
+  function nextEmpty() { for (var k = 0; k < 25; k++) if (k !== BIG && !state.cells[k].t.trim()) return k; return -1; }
+  function setMsg(id, text) { $(id).textContent = text; }
+
+  /* ideas */
+  IDEAS.forEach(function (idea) {
+    var chip = document.createElement("button");
+    chip.type = "button"; chip.className = "chip"; chip.textContent = idea;
+    chip.addEventListener("click", function () {
+      if (chip.classList.contains("used")) return;
+      var k = nextEmpty();
+      if (k < 0) { setMsg("msg-board", "All 24 small squares are full. Clear one to make room."); return; }
+      state.cells[k].t = idea; state.cells[k].d = false;
+      pepOverride = ""; touch(); syncCell(k); updateStatus(); setMsg("msg-board", "");
+    });
+    $("chips").appendChild(chip);
+  });
+  $("btn-fill").addEventListener("click", function () {
+    var u = usedSet(), pool = shuffle(IDEAS).filter(function (x) { return !u[x.toLowerCase()]; }), n = 0;
+    for (var k = 0; k < 25; k++) {
+      if (k === BIG || state.cells[k].t.trim()) continue;
+      if (!pool.length) break;
+      state.cells[k].t = pool.pop(); state.cells[k].d = false; n++;
+    }
+    pepOverride = ""; touch(); syncAll();
+    setMsg("msg-board", n ? "Added " + n + " ideas. Rewrite any square you want to change." : "No empty small squares to fill.");
+  });
+  $("btn-pep").addEventListener("click", function () {
+    var last = pepOverride, m;
+    do { m = PEP[Math.floor(Math.random() * PEP.length)]; } while (m === last && PEP.length > 1);
+    pepOverride = m; $("pep-text").textContent = m;
+  });
+  var clearArmed = false, clearTimer = null;
+  $("btn-clear").addEventListener("click", function () {
+    var btn = $("btn-clear");
+    if (!clearArmed) {
+      clearArmed = true; btn.textContent = "Tap again to clear";
+      clearTimer = setTimeout(function () { clearArmed = false; btn.textContent = "Clear board"; }, 4000);
+      return;
+    }
+    clearTimeout(clearTimer); clearArmed = false; btn.textContent = "Clear board";
+    state.cells = blank(); pepOverride = ""; touch(); syncAll(); setMsg("msg-board", "Board cleared.");
+  });
+  [["f-name", "name"], ["f-why", "why"], ["f-prize", "prize"], ["f-note", "note"], ["f-date", "date"]].forEach(function (p) {
+    $(p[0]).addEventListener("input", function () { state[p[1]] = $(p[0]).value; touch(); updateStatus(); });
+  });
+
+  /* sticker tray + placing */
+  var sel = null;
+  function buildTray() {
+    STK.forEach(function (key) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("data-k", key); b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", key + " sticker");
+      b.innerHTML = '<span class="px">' + sprite(key) + "</span>";
+      b.addEventListener("click", function () { choose(key); });
+      $("tray").appendChild(b);
+    });
+    var e = document.createElement("button");
+    e.type = "button"; e.setAttribute("data-k", "erase"); e.setAttribute("aria-pressed", "false"); e.setAttribute("aria-label", "Remove sticker"); e.textContent = "erase";
+    e.addEventListener("click", function () { choose("erase"); });
+    $("tray").appendChild(e);
+  }
+  function choose(key) {
+    sel = sel === key ? null : key;
+    Array.prototype.forEach.call($("tray").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === sel ? "true" : "false"); });
+    boardEl.classList.toggle("placing", !!sel);
+    setMsg("msg-board", sel ? (sel === "erase" ? "Tap a square to remove its sticker. Tap erase again to stop." : "Tap a square to place the sticker. Tap it again in the tray to stop.") : "");
+  }
+  boardEl.addEventListener("click", function (ev) {
+    if (!sel || ev.target.closest(".chk")) return;
+    var cell = ev.target.closest(".cell"); if (!cell) return;
+    var k = cellEls.indexOf(cell); if (k < 0) return;
+    state.cells[k].s = sel === "erase" ? "" : sel;
+    touch(); syncCell(k);
+  });
+
+  /* ---------- reminder + exports ---------- */
+  function boardText() {
+    var lines = ["My 2027 bingo" + (state.name && state.name.trim() ? " (" + state.name.trim() + ")" : "")];
+    var big = state.cells[BIG];
+    if (big.t.trim()) lines.push("", (big.d ? "✓ " : "★ ") + "BIG GOAL: " + big.t.trim());
+    if (state.note && state.note.trim()) lines.push("", "Note to myself: " + state.note.trim());
+    if (state.why) lines.push("", "My why: " + state.why);
+    if (state.prize) lines.push("Prize for a bingo: " + state.prize);
+    lines.push("", "Small goals:");
+    for (var k = 0; k < 25; k++) {
+      if (k === BIG) continue;
+      var c = state.cells[k];
+      if (c.t.trim()) lines.push((c.d ? "✓ " : "○ ") + c.t.trim());
+    }
+    return lines.join("\n");
+  }
+  function chosenDate() { var v = $("f-date").value || "2027-12-20", p = v.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
+  function ymd(d) { return d.toISOString().slice(0, 10).replace(/-/g, ""); }
+  function refreshGcal() {
+    var start = chosenDate(), end = new Date(start.getTime() + 86400000);
+    var details = "Look back at the bingo board you made in December 2026.\n\n" + boardText();
+    while (encodeURIComponent(details).length > 1800 && details.lastIndexOf("\n") > 0) details = details.slice(0, details.lastIndexOf("\n"));
+    $("btn-gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Look back at my 2027 bingo board") +
+      "&dates=" + ymd(start) + "/" + ymd(end) + "&details=" + encodeURIComponent(details);
+  }
+  function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function fold(line) {
+    var enc = new TextEncoder(), out = [], cur = "", bytes = 0, limit = 73;
+    Array.from(line).forEach(function (ch) {
+      var b = enc.encode(ch).length;
+      if (bytes + b > limit) { out.push(cur); cur = ch; bytes = b; limit = 72; } else { cur += ch; bytes += b; }
+    });
+    out.push(cur);
+    return out.join("\r\n ");
+  }
+  function buildIcs() {
+    var start = chosenDate(), end = new Date(start.getTime() + 86400000);
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    var uid = Date.now().toString(36) + Math.random().toString(36).slice(2) + "@bingo2027";
+    var desc = "Look back at the bingo board you made in December 2026.\n\n" + boardText();
+    var rows = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//2027 Bingo board//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(start), "DTEND;VALUE=DATE:" + ymd(end),
+      "SUMMARY:" + esc("Look back at my 2027 bingo board"), "DESCRIPTION:" + esc(desc),
+      "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Time to look back at your 2027 bingo board"), "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    return rows.map(fold).join("\r\n") + "\r\n";
+  }
+  function drawSprite(ctx, key, cx, cy, px, rot) {
+    var g = SPR[key]; if (!g) return;
+    var w = g[0].length, h = g.length;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.translate(-w * px / 2, -h * px / 2);
+    var o = Math.max(2, px * 0.6), offs = [[-o, 0], [o, 0], [0, -o], [0, o], [-o, -o], [o, o], [-o, o], [o, -o]];
+    ctx.fillStyle = "#fff";
+    offs.forEach(function (d) {
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (g[y][x] !== ".") ctx.fillRect(x * px + d[0], y * px + d[1], px, px);
+    });
+    for (var y2 = 0; y2 < h; y2++) for (var x2 = 0; x2 < w; x2++) { var ch = g[y2][x2]; if (ch !== ".") { ctx.fillStyle = COL[ch]; ctx.fillRect(x2 * px, y2 * px, px + 0.5, px + 0.5); } }
+    ctx.restore();
+  }
+  function wrapText(ctx, text, maxW) {
+    var words = text.split(/\s+/), lines = [], line = "";
+    words.forEach(function (w) { var test = line ? line + " " + w : w; if (ctx.measureText(test).width <= maxW || !line) line = test; else { lines.push(line); line = w; } });
+    if (line) lines.push(line);
+    return lines;
+  }
+  async function drawPng() {
+    try { await Promise.all([document.fonts.load("700 40px Caveat"), document.fonts.load("40px 'Pinyon Script'"), document.fonts.load("italic 40px 'Instrument Serif'"), document.fonts.load("500 20px 'DM Mono'")]); } catch (e) {}
+    var css = getComputedStyle(document.documentElement), col = function (n) { return css.getPropertyValue(n).trim(); };
+    var W = 1080, H = 1540, cs = 192, x0 = 60, y0 = 400, k;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = col("--bg"); ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = col("--wine"); ctx.globalAlpha = .9;
+    for (var dy = 28; dy < H; dy += 56) for (var dx = 28; dx < W; dx += 56) { ctx.beginPath(); ctx.arc(dx, dy, 3.5, 0, 6.2832); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = col("--bg"); ctx.beginPath(); ctx.roundRect(190, 60, 700, 300, 40); ctx.fill();
+    ctx.textAlign = "center"; ctx.fillStyle = col("--wine");
+    ctx.font = "italic 400 60px 'Instrument Serif', serif"; ctx.fillText("my 2027", W / 2, 140);
+    ctx.font = "400 190px 'Pinyon Script', cursive"; ctx.fillText("bingo", W / 2, 290);
+    if (state.name && state.name.trim()) { ctx.font = "700 40px Caveat, cursive"; ctx.fillStyle = col("--muted"); ctx.fillText("by " + state.name.trim(), W / 2, 342); }
+    var lines = completeLines(), inLine = {};
+    lines.forEach(function (ln) { ln.forEach(function (x) { inLine[x] = true; }); });
+    ctx.fillStyle = col("--wine"); ctx.beginPath(); ctx.roundRect(x0 + 10, y0 + 10, 5 * cs, 5 * cs, 24); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x0, y0, 5 * cs, 5 * cs, 24); ctx.clip();
+    var tints = ["--c1", "--c2", "--card", "--c3", "--c4"];
+    for (k = 0; k < 25; k++) {
+      var cx = x0 + (k % 5) * cs, cy = y0 + Math.floor(k / 5) * cs, c = state.cells[k], big = k === BIG;
+      ctx.fillStyle = big ? col("--wine") : col(tints[tint(k)]); ctx.fillRect(cx, cy, cs, cs);
+      var t = c.t.trim();
+      if (big) { ctx.fillStyle = col("--c1"); ctx.font = "500 15px 'DM Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("B I G   G O A L", cx + cs / 2, cy + 28); }
+      if (t) {
+        var fs = big ? 48 : 42, ls;
+        for (; fs >= 22; fs -= 2) { ctx.font = "700 " + fs + "px Caveat, cursive"; ls = wrapText(ctx, t, cs - 26); if (ls.length <= 4 && ls.length * fs * 1.02 <= cs - (big ? 44 : 24)) break; }
+        ctx.fillStyle = big ? col("--card") : col("--wine"); ctx.textAlign = "center";
+        var lh = fs * 1.04, ty = cy + cs / 2 + (big ? 8 : 0) - ((ls.length - 1) * lh) / 2 + fs * 0.3;
+        ls.forEach(function (ln, idx) {
+          ctx.fillText(ln, cx + cs / 2, ty + idx * lh);
+          if (c.d) { var wd = ctx.measureText(ln).width; ctx.strokeStyle = big ? col("--c1") : col("--accent"); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx + cs / 2 - wd / 2, ty + idx * lh - fs * 0.28); ctx.lineTo(cx + cs / 2 + wd / 2, ty + idx * lh - fs * 0.28); ctx.stroke(); }
+        });
+      }
+    }
+    ctx.strokeStyle = col("--wine"); ctx.lineWidth = 4;
+    for (var g = 1; g < 5; g++) {
+      ctx.beginPath(); ctx.moveTo(x0 + g * cs, y0); ctx.lineTo(x0 + g * cs, y0 + 5 * cs); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x0, y0 + g * cs); ctx.lineTo(x0 + 5 * cs, y0 + g * cs); ctx.stroke();
+    }
+    ctx.strokeStyle = col("--accent"); ctx.lineWidth = 9;
+    for (k = 0; k < 25; k++) if (inLine[k]) ctx.strokeRect(x0 + (k % 5) * cs + 5, y0 + Math.floor(k / 5) * cs + 5, cs - 10, cs - 10);
+    for (k = 0; k < 25; k++) {
+      var c2 = state.cells[k], bx = x0 + (k % 5) * cs, by = y0 + Math.floor(k / 5) * cs;
+      if (c2.d) {
+        ctx.save(); ctx.translate(bx + 56, by + cs - 28); ctx.rotate(-0.14);
+        var isBig = k === BIG, sc = isBig ? col("--c1") : col("--accent");
+        ctx.font = "500 22px 'DM Mono', monospace"; ctx.textAlign = "center";
+        var tw = ctx.measureText("DONE").width + 24;
+        ctx.fillStyle = isBig ? col("--wine") : col("--card"); ctx.strokeStyle = sc; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(-tw / 2, -18, tw, 36, 18); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = sc; ctx.fillText("DONE", 0, 8); ctx.restore();
+      }
+      if (c2.s) drawSprite(ctx, c2.s, bx + 34, by + 34, 4, ((k % 5) - 2) * 0.09);
+    }
+    ctx.restore();
+    ctx.strokeStyle = col("--wine"); ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(x0, y0, 5 * cs, 5 * cs, 24); ctx.stroke();
+    ctx.textAlign = "left"; ctx.fillStyle = col("--wine"); ctx.font = "700 42px Caveat, cursive";
+    var fy = y0 + 5 * cs + 86;
+    if (state.why) { ctx.fillText("My why: " + state.why, x0, fy); fy += 56; }
+    if (state.prize) ctx.fillText("Prize for a bingo: " + state.prize, x0, fy);
+    return new Promise(function (res) { cv.toBlob(res, "image/png"); });
+  }
+
+  var dl = null;
+  function explainErr(e) {
+    if (e && e.code === "declined") return "Save cancelled.";
+    if (e && e.code === "host_unavailable") return "This app cannot save files. Open the page in a browser or on a computer.";
+    return "Could not save the file here. Try copying the board as text instead.";
+  }
+  $("btn-ics").addEventListener("click", function () {
+    if (!dl) return;
+    var d = chosenDate().toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+    dl.save({ filename: "bingo-2027-reminder.ics", data: buildIcs() }).then(function () {
+      setMsg("msg-cap", "Reminder file saved. Open it to add " + d + " to your calendar.");
+    }, function (e) { setMsg("msg-cap", explainErr(e)); });
+  });
+  $("btn-png").addEventListener("click", function () {
+    if (!dl) return;
+    setMsg("msg-cap", "Drawing your card...");
+    drawPng().then(function (blob) {
+      if (!blob) { setMsg("msg-cap", "Could not draw the image."); return; }
+      return dl.save({ filename: "bingo-2027.png", data: blob }).then(function () { setMsg("msg-cap", "Image saved."); }, function (e) { setMsg("msg-cap", explainErr(e)); });
+    }, function () { setMsg("msg-cap", "Could not draw the image."); });
+  });
+  $("btn-copy").addEventListener("click", function () {
+    var text = boardText(), fb = $("fallback");
+    function showFallback() { fb.hidden = false; fb.value = text; fb.focus(); fb.select(); setMsg("msg-cap", "Select and copy the text below."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { fb.hidden = true; setMsg("msg-cap", "Board copied."); }, showFallback);
+    else showFallback();
+  });
+  $("btn-gcal").addEventListener("click", function () { setMsg("msg-cap", "Google Calendar opens in a new tab. Press Save there to keep the reminder."); });
+
+  build(); buildTray(); paintSprites(document);
+  applyPalette(PAL[state.palette] ? state.palette : "bordeaux");
+  syncAll();
+
+  if (window.claude && window.claude.use) {
+    window.claude.use("downloads").then(function (d) { if (d) { dl = d; $("dl-btns").hidden = false; } }, function () {});
+  }
+})();
+</script>
+
+</body></html>
